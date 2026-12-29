@@ -2,8 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Relieflink - Disaster Relief Platform</title>
+    <meta name="description" content="ReliefLink connects donors with communities hit by disaster. A demo project with sample data." />
+    <meta name="theme-color" content="#0D4F8B" />
+    <title>ReliefLink</title>
+    <script>
+      // Applied before first paint so dark mode does not flash.
+      try {
+        if (localStorage.getItem('relieflink.v1.theme') === '"dark"') document.documentElement.classList.add('dark');
+      } catch (_) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

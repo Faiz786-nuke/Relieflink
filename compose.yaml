@@ -1,0 +1,34 @@
+# The production build with PostgreSQL, on your own machine: docker compose up --build
+x-app: &app
+  build: .
+  environment:
+    # For local use only. The database is not reachable from outside this file.
+    DATABASE_URL: postgres://relieflink:local-only@db:5432/relieflink
+    PUBLIC_ORIGIN: http://localhost:8080
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: relieflink
+      POSTGRES_PASSWORD: local-only
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck:
+      test: pg_isready -U relieflink
+      interval: 2s
+      retries: 20
+
+  migrate:
+    <<: *app
+    command: node server/dist/migrate.js
+    depends_on:
+      db: { condition: service_healthy }
+
+  app:
+    <<: *app
+    ports: ['8080:8080']
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  data:
