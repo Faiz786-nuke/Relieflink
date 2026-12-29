@@ -1,8 +1,8 @@
 # ADR-0001: Feature slices behind repository interfaces
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-12-29
-**Deciders:** Project owner
+**Decided by:** Faishal Imtiaz
 
 ## Context
 
@@ -96,4 +96,4 @@ Smaller choices that follow:
 2. [x] Migrate all 14 routes and 5 dialogs
 3. [x] Lint rule for layer boundaries
 4. [x] Choose a backend and implement `Repositories` against it: see [ADR-0002](0002-postgres-api-behind-the-same-contract.md)
-5. [ ] Owner: get legal review before claiming tax-exempt status or any certification
+5. [ ] Get legal review before claiming tax-exempt status or any certification
