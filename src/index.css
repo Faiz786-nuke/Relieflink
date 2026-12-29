@@ -1,3 +1,108 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --canvas: 242 245 248;
+    --surface: 255 255 255;
+    --sunk: 230 236 242;
+    --ink: 15 33 51;
+    --muted: 74 93 112;
+    --line: 211 220 229;
+    --line-strong: 118 135 152;
+    --brand: 13 79 139;
+    --brand-hover: 9 60 107;
+    --brand-soft: 225 236 246;
+    --on-brand: 255 255 255;
+    --tarp: 13 79 139;
+    --tarp-deep: 9 60 107;
+    --on-tarp: 255 255 255;
+    --tarp-muted: 201 222 241;
+    --water: 127 188 236;
+    /* Chart marks. Validated for lightness and chroma on each surface. */
+    --series: 29 111 184;
+    --flare: 194 65 12;
+    --flare-hover: 160 51 8;
+    --flare-soft: 253 235 226;
+    --on-flare: 255 255 255;
+    --ok: 23 105 74;
+    --ok-soft: 224 241 233;
+    --warn: 133 84 0;
+    --warn-soft: 252 240 214;
+    --danger: 180 35 24;
+    --danger-soft: 253 232 230;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --canvas: 12 23 34;
+    --surface: 20 35 50;
+    --sunk: 30 48 66;
+    --ink: 232 238 244;
+    --muted: 163 179 194;
+    --line: 40 60 80;
+    --line-strong: 112 133 153;
+    --brand: 125 184 236;
+    --brand-hover: 165 208 245;
+    --brand-soft: 24 54 84;
+    --on-brand: 8 26 43;
+    --tarp: 11 58 102;
+    --tarp-deep: 8 44 78;
+    --series: 63 143 216;
+    --flare: 240 122 72;
+    --flare-hover: 247 150 108;
+    --flare-soft: 70 35 20;
+    --on-flare: 32 12 3;
+    --ok: 98 200 158;
+    --ok-soft: 19 57 46;
+    --warn: 232 184 92;
+    --warn-soft: 62 46 16;
+    --danger: 246 146 134;
+    --danger-soft: 74 28 25;
+  }
+
+  html { scroll-padding-top: 5rem; }
+  /* The page behind an open dialog stays put. */
+  html:has(dialog[open]) { overflow: hidden; }
+
+  body { @apply bg-canvas font-sans text-ink antialiased; }
+
+  h1, h2, h3 { @apply font-display font-semibold tracking-tight; text-wrap: balance; }
+
+  :focus-visible { @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-canvas; }
+  .on-tarp :focus-visible { --tw-ring-color: white; --tw-ring-offset-color: rgb(var(--tarp)); }
+  [tabindex='-1']:focus-visible { @apply ring-0 ring-offset-0; }
+
+  dialog::backdrop { background: rgb(6 20 34 / 0.6); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .page { @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8; }
+  .control {
+    @apply block w-full rounded-control border border-line-strong bg-surface px-3 py-2.5 text-base text-ink placeholder:text-muted;
+  }
+  .control:disabled { @apply border-line bg-sunk text-ink; -webkit-text-fill-color: currentColor; opacity: 1; }
+  .control[aria-invalid='true'] { @apply border-danger; }
+  .link { @apply rounded-sm font-medium text-brand underline decoration-1 underline-offset-4 hover:text-brand-hover; }
+}
+
+@layer utilities {
+  /* Starts above the figures inside the tank so they are readable throughout. */
+  @keyframes tank-fill { from { transform: translateY(45%); } }
+  .animate-tank { animation: tank-fill 1.4s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+  @keyframes gauge-fill { from { transform: scaleX(0); } }
+  .animate-gauge { transform-origin: left; animation: gauge-fill 700ms ease-out both; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } }
+  .animate-panel { animation: panel-in 180ms ease-out both; }
+}
