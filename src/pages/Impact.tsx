@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line } from 'recharts';
-import { Globe, Users, Heart, TrendingUp, MapPin, Calendar, Shield, Target } from 'lucide-react';
+import { Globe, Users, Heart, TrendingUp, MapPin, Shield, Target } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import DonationModal from '../components/DonationModal';
 

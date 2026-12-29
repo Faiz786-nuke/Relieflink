@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Trophy, Medal, Award, Crown, Heart, Shield, TrendingUp, Calendar } from 'lucide-react';
+import { Trophy, Crown, Shield, Calendar } from 'lucide-react';
 
 interface Donor {
   id: string;
@@ -128,19 +128,6 @@ const Leaderboard: React.FC = () => {
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(amount);
-  };
-
-  const getRankIcon = (rank: number) => {
-    switch (rank) {
-      case 1:
-        return <Crown className="w-6 h-6 text-yellow-500" />;
-      case 2:
-        return <Medal className="w-6 h-6 text-gray-400" />;
-      case 3:
-        return <Award className="w-6 h-6 text-amber-600" />;
-      default:
-        return <Trophy className="w-6 h-6 text-gray-500" />;
-    }
   };
 
   const getBadgeColor = (rank: number) => {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Filter, Heart, MapPin, Calendar, Users, Target, Shield } from 'lucide-react';
+import { Search, Filter, Heart, MapPin, Target, Shield } from 'lucide-react';
 import DonationModal from '../components/DonationModal';
 
 interface Campaign {
@@ -430,7 +430,7 @@ const Campaigns: React.FC = () => {
       <DonationModal 
         isOpen={isDonationModalOpen} 
         onClose={() => setIsDonationModalOpen(false)}
-        campaign={selectedCampaign}
+        campaign={selectedCampaign ?? undefined}
       />
     </div>
   );

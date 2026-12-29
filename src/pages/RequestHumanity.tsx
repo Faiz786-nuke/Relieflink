@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, Shield, MapPin, Calendar, Upload, User, Phone, Mail, AlertTriangle, FileText, Camera, CheckCircle, X } from 'lucide-react';
+import { Heart, Shield, User, AlertTriangle, FileText, Camera, CheckCircle, X } from 'lucide-react';
 
 const RequestHumanity: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -26,7 +26,7 @@ const RequestHumanity: React.FC = () => {
       affectedPeople: ''
     },
     assistance: {
-      immediateNeeds: [],
+      immediateNeeds: [] as string[],
       requestedAmount: '',
       urgencyLevel: '',
       additionalInfo: ''
@@ -59,7 +59,7 @@ const RequestHumanity: React.FC = () => {
     'Pet Care', 'Psychological Support', 'Legal Aid', 'Financial Assistance'
   ];
 
-  const handleInputChange = (section: string, field: string, value: any) => {
+  const handleInputChange = (section: string, field: string, value: string | string[]) => {
     setFormData(prev => ({
       ...prev,
       [section]: {

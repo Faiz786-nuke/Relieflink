@@ -3,9 +3,6 @@ import { motion } from 'framer-motion';
 import { useAuth } from '../contexts/AuthContext';
 import { 
   User, 
-  Mail, 
-  Phone, 
-  MapPin, 
   Calendar, 
   Camera, 
   Edit3, 
@@ -14,7 +11,6 @@ import {
   Shield, 
   Heart,
   Award,
-  Settings,
   Bell,
   Lock,
   CreditCard,

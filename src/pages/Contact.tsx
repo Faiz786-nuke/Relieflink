@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Clock, Shield, Send, Building, Users, Award, MessageCircle, HelpCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Shield, Send, Building, Users, Award, HelpCircle } from 'lucide-react';
 import FAQModal from '../components/FAQModal';
 
 const Contact: React.FC = () => {

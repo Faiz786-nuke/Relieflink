@@ -208,7 +208,7 @@ const DonationModal: React.FC<DonationModalProps> = ({ isOpen, onClose, campaign
                     ].map(option => (
                       <button
                         key={option.value}
-                        onClick={() => setFrequency(option.value as any)}
+                        onClick={() => setFrequency(option.value as typeof frequency)}
                         className={`p-3 rounded-lg border-2 transition-all duration-200 ${
                           frequency === option.value
                             ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20 text-primary-600'

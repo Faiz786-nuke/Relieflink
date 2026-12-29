@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Heart, Menu, X, Sun, Moon, Shield, User, Settings, LogOut, Bell, MessageCircle } from 'lucide-react';
+import { Heart, Menu, X, Sun, Moon, Shield, User, Settings, LogOut, MessageCircle } from 'lucide-react';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';

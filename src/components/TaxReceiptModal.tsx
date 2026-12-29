@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, FileText, Shield, Calendar, DollarSign } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import { X, Download, FileText, Shield, Calendar } from 'lucide-react';
 
 interface TaxReceiptModalProps {
   isOpen: boolean;
@@ -9,8 +8,6 @@ interface TaxReceiptModalProps {
 }
 
 const TaxReceiptModal: React.FC<TaxReceiptModalProps> = ({ isOpen, onClose }) => {
-  const { user } = useAuth();
-
   const donations = [
     { date: '2024-01-15', campaign: 'Hurricane Relief Fund', amount: 250, receiptId: 'TR-2024-001' },
     { date: '2024-02-20', campaign: 'Earthquake Response', amount: 100, receiptId: 'TR-2024-002' },
