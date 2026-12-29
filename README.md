@@ -1,55 +1,48 @@
 # Relieflink
-Overview
-Relieflink is an open-source platform built with React that facilitates disaster relief and community support initiatives through engaging, real-time user interactions and transparent donation workflows. It provides a modular architecture with components for live chat, user authentication, campaign management, and impact visualization, empowering developers to create responsive and secure relief applications.
 
-Why Relieflink?
-This project aims to streamline disaster response and community engagement by integrating essential features into a cohesive platform. The core features include:
+A front-end prototype for a disaster relief platform. Donors can browse campaigns and go through a donation flow, and people affected by a disaster can fill in a request for help. Built for a Bolt hackathon.
 
-🎯 Real-Time Support: Facilitate instant communication with an interactive live chat modal, enhancing user engagement.
+![Relieflink home page](docs/home.png)
 
-🚀 Donation Workflows: Manage donations seamlessly with dedicated components, impact stats, and blockchain security integration.
+**This is a demo.** There's no backend. Login accepts anything, payments and the blockchain step are simulated with a delay, and every campaign, donor and total is sample data. Please don't enter real card details.
 
-🎨 Theme Customization: Enable dynamic light/dark mode toggling for a personalized user experience.
+## What's in it
 
-🔐🛠 User Management: Secure login, registration, and profile management with role-based access.
+- Campaign list with search and filters
+- Donation flow: amount, cart, payment, success
+- Five-step form for requesting assistance
+- Separate donor and victim logins, kept in the browser's local storage
+- Leaderboard, badges and an impact page with charts
+- Dark mode
 
-📊📋 Campaign & Leaderboard: Showcase ongoing campaigns and top donors to motivate participation.
+## Stack
 
-🧱 Modular Architecture: Well-structured configuration and component setup for scalable development.
+React 18, TypeScript, Vite, Tailwind CSS, React Router, Framer Motion, Recharts
 
-Getting Started
-Prerequisites
-This project requires the following dependencies:
+## Run it
 
-Programming Language: TypeScript
+You need Node 20 or newer.
 
-Package Manager: Npm
+```bash
+git clone https://github.com/Faiz786-nuke/Relieflink.git
+cd Relieflink
+npm install
+npm run dev
+```
 
-Installation
-Build Relieflink from the source and install dependencies:
-1. Getting Started
-Prerequisites
-This project requires the following dependencies:
+Then open http://localhost:5173. `npm run build` type-checks and builds, `npm run lint` runs ESLint.
 
-Programming Language: TypeScript
+## Where things are
 
-Package Manager: Npm
+```
+src/
+  pages/        one file per route
+  components/   layout and modals
+  contexts/     auth, donation cart, theme
+```
 
-Installation
-Build Relieflink from the source and install dependencies:
-1. Clone the repository:> git clone https://github.com/Faiz786-nuke/Relieflink
-2. Navigate to the project directory:> cd Relieflink
-3. Install the dependencies:
-   Using npm
-   > npm install
+## Next
 
-Usage
-Run the project with:
-Using npm: npm start
-
-Testing
-Relieflink uses the {test_framework} test framework. Run the test suite with:
-Using npm:npm test
-
-
-
+- A real backend for accounts and campaigns
+- Load pages on demand. The bundle is about 900 kB right now.
+- Tests for the donation flow
