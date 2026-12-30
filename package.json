@@ -2,6 +2,8 @@
   "name": "relieflink-platform",
   "private": true,
   "version": "2.0.0",
+  "author": "Faishal Imtiaz",
+  "license": "MIT",
   "type": "module",
   "workspaces": [
     "server"

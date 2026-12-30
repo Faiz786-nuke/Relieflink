@@ -75,9 +75,9 @@ React 18, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query. Fastify,
 
 ## Docs
 
-- [Re-engineering prompt](docs/REENGINEERING_PROMPT.md): what was wrong, and the brief for the rebuild
+- [Rebuild notes](docs/REBUILD_NOTES.md): what was wrong with the hackathon version, and what changed
 - Architecture decisions: [the web app](docs/adr/0001-feature-slices-behind-repositories.md) and [the API and database](docs/adr/0002-postgres-api-behind-the-same-contract.md)
-- [UI review](docs/UI_REVIEW.md): design critique and accessibility audit
+- [Accessibility checks](docs/ACCESSIBILITY.md): what was tested, what was fixed, and what wasn't covered
 
 ## Next
 
@@ -87,3 +87,7 @@ React 18, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query. Fastify,
 - Staff accounts to review requests for help
 - Legal review before claiming tax-exempt status or any certification
 - Test with a screen reader and with real users
+
+## License
+
+[MIT](LICENSE)

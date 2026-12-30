@@ -1,8 +1,8 @@
 # ADR-0002: One API on PostgreSQL, behind the same contract
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-12-30
-**Deciders:** Project owner
+**Decided by:** Faishal Imtiaz
 
 ## Context
 
@@ -112,7 +112,7 @@ Smaller choices:
 1. [x] Schema, migrations and sample data
 2. [x] API modules with tests, including on real PostgreSQL
 3. [x] API adapter for the web app
-4. [ ] Owner: choose hosting, and set `DATABASE_URL` and `PUBLIC_ORIGIN`
-5. [ ] Owner: email provider, then address verification and password reset
-6. [ ] Owner: payment provider, implementing `PaymentGateway`
-7. [ ] Owner: before real use, staff accounts and tools to review requests for help
+4. [ ] Choose hosting, and set `DATABASE_URL` and `PUBLIC_ORIGIN`
+5. [ ] Email provider, then address verification and password reset
+6. [ ] Payment provider, implementing `PaymentGateway`
+7. [ ] Before real use, staff accounts and tools to review requests for help
