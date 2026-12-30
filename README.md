@@ -6,18 +6,6 @@ A disaster relief platform. Donors browse campaigns, give, and see where the mon
 
 **This is a demo.** Payments are simulated, the campaigns and totals are sample data, and nobody reads the requests for help. Please don't enter real card details or upload real identity documents.
 
-<!-- TODO: write this in your own words, then delete these two comment lines. Nothing in here shows on GitHub until you do.
-## Why I built this
-
-Why this idea? What happened at the hackathon, and who did what?
-
-What was the hardest part, and how did you solve it?
-
-What would you do differently next time?
-
-Which tools did you use, AI included, and which decisions were yours?
--->
-
 ## What's in it
 
 - Campaigns with search, 15 disaster types and sorting. Filters live in the URL, so they can be shared.
